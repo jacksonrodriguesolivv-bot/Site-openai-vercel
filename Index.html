@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Meu Chat IA</title>
+  <style>
+    body { font-family: Arial; background: #f2f2f2; padding: 20px; }
+    #chat { background: white; padding: 10px; height: 400px; overflow-y: auto; border-radius: 8px; }
+    .user { color: blue; }
+    .ai { color: green; }
+    input { width: 80%; padding: 10px; margin-top: 10px; }
+    button { padding: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>Chat com IA</h2>
+<div id="chat"></div>
+
+<input type="text" id="msg" placeholder="Digite sua mensagem">
+<button onclick="enviar()">Enviar</button>
+
+<script>
+async function enviar() {
+  const msg = document.getElementById("msg").value;
+  const chat = document.getElementById("chat");
+
+  chat.innerHTML += `<p class="user"><b>Você:</b> ${msg}</p>`;
+
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({message: msg})
+  });
+
+  const data = await response.json();
+
+  chat.innerHTML += `<p class="ai"><b>IA:</b> ${data.reply}</p>`;
+  document.getElementById("msg").value = "";
+}
+</script>
+
+</body>
+</html>
